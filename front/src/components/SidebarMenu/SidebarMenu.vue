@@ -16,7 +16,7 @@ defineProps({
 </script>
 
 <template>
-  <v-list dense class="pt-3">
+  <v-list dense :prepend-gap="8" :indent="12" class="pt-3 sidebar-menu">
     <template v-for="(item,index) in menu" >
 
       <v-list-group
@@ -59,5 +59,8 @@ defineProps({
 
 
 <style scoped>
-
+.sidebar-menu :deep(.v-list-item-title) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
 </style>

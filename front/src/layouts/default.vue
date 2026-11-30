@@ -33,7 +33,7 @@ const appName = computed(() => {
 
 <template>
   <v-app>
-    <v-navigation-drawer v-model="drawer" temporary>
+    <v-navigation-drawer v-model="drawer" :width="328" temporary>
       <sidebar-menu :menu="menu"></sidebar-menu>
     </v-navigation-drawer>
     <v-app-bar v-if="isAuthenticated()" >
