@@ -53,8 +53,14 @@ module.exports = {
 				//AI
 				AI_PROVIDER: 'OpenAi',
 				OPENAI_API_KEY: '',
-				OPENAI_MODEL: 'gpt-5.4',
+				OPENAI_MODEL: 'gpt-6.2',
 				OPENAI_VISION_MODEL: 'gpt-5.4',
+
+				GOOGLE_AI_API_KEY: '',
+				GOOGLE_AI_MODEL:'models/gemini-3-flash-preview',
+
+				DEEPSEEK_API_KEY:'',
+				DEEPSEEK_MODEL:'deepseek-v4-flash',
 
 				//RECOVERY
 				RECOVERY_ENABLED: 'true',

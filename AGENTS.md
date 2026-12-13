@@ -34,6 +34,7 @@ Project-specific workflows are available in `.agent/workflows`. When a task matc
 - Database operations must be performed exclusively from the entity Repository.
 - Communication between entities must go through their Services.
 - When an entity needs to access another entity, import that entity ServiceFactory to obtain its Service instance.
+- Drax AbstractFastifyController handle tenant and user K
 
 ### Entity backend Zod schemas
 
