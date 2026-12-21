@@ -64,6 +64,8 @@ Project-specific workflows are available in `.agent/workflows`. When a task matc
 
 ### Error Handling
 
+- Always log the original error message, stack trace, and cause when available to backend `stderr` or `stdout`, even when returning a generic message to the user.
+- Redact secrets and sensitive data from logs.
 - Use built-in error classes from `@drax/common-back` (e.g., `NotFoundError`)
 - Validate input using Zod schemas
 
