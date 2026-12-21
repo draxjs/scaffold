@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+submodule_path=".agents"
 commit_message="Update shared AI skills"
 create_commit="false"
 
@@ -20,11 +21,11 @@ while [[ $# -gt 0 ]]; do
             ;;
         --help|-h)
             cat <<'EOF'
-Usage: ./update-agent-skills.sh [--commit] [--message "Commit message"]
+Usage: ./skills-update.sh [--commit] [--message "Commit message"]
 
-Initializes and synchronizes the .agent submodule with the shared Drax AI skills repository.
+Initializes and synchronizes the .agents submodule with the shared Drax AI skills repository.
 
-By default, it stages the updated .agent pointer when it changes.
+By default, it stages the updated .agents pointer when it changes.
 Use --commit to also create the commit in this scaffold repository.
 EOF
             exit 0
@@ -36,7 +37,7 @@ EOF
     esac
 done
 
-script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 cd "$script_dir"
 
 project_root="$(git rev-parse --show-toplevel)"
@@ -51,39 +52,39 @@ if [[ ! -f ".gitmodules" ]]; then
     exit 1
 fi
 
-if ! git config --file .gitmodules --get-regexp "submodule\\..*\\.path" | grep -q "[[:space:]]\\.agent$"; then
-    echo "The .agent submodule is not configured in .gitmodules." >&2
+if ! git config --file .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}' | grep -Fxq "$submodule_path"; then
+    echo "The $submodule_path submodule is not configured in .gitmodules." >&2
     exit 1
 fi
 
-before="$(git rev-parse "HEAD:.agent" 2>/dev/null || true)"
+before="$(git rev-parse "HEAD:$submodule_path" 2>/dev/null || true)"
 
-git submodule sync .agent
-git submodule update --init --recursive .agent
+git submodule sync "$submodule_path"
+git submodule update --init --recursive "$submodule_path"
 
-if [[ -n "$(git -C .agent status --short)" ]]; then
-    echo "The .agent submodule has local changes. Commit, stash, or discard them before syncing." >&2
+if [[ -n "$(git -C "$submodule_path" status --short)" ]]; then
+    echo "The $submodule_path submodule has local changes. Commit, stash, or discard them before syncing." >&2
     exit 1
 fi
 
-git submodule update --remote .agent
+git submodule update --remote "$submodule_path"
 
-after="$(git -C .agent rev-parse HEAD)"
+after="$(git -C "$submodule_path" rev-parse HEAD)"
 
 if [[ "$before" == "$after" ]]; then
-    echo ".agent is already synchronized at ${after:0:12}."
+    echo "$submodule_path is already synchronized at ${after:0:12}."
     exit 0
 fi
 
-git add .agent
+git add "$submodule_path"
 
 if [[ "$create_commit" == "true" ]]; then
-    git commit -m "$commit_message" -- .agent
-    echo ".agent synchronized from ${before:0:12} to ${after:0:12}."
+    git commit -m "$commit_message" -- "$submodule_path"
+    echo "$submodule_path synchronized from ${before:0:12} to ${after:0:12}."
     exit 0
 fi
 
-echo ".agent synchronized from ${before:0:12} to ${after:0:12}."
+echo "$submodule_path synchronized from ${before:0:12} to ${after:0:12}."
 echo "The updated submodule pointer is staged."
 echo "Commit it with:"
 echo "git commit -m \"$commit_message\""

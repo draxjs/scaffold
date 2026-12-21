@@ -10,85 +10,41 @@ El repositorio esta organizado como monorepo con tres paquetes principales:
 
 ## AI skills
 
-Este scaffold usa `.agent` como submodulo Git para compartir los skills de agentes entre proyectos Drax.
+El submódulo `.agents/` comparte las skills y los workflows de [draxjs/ai-skills](https://github.com/draxjs/ai-skills). El scaffold fija una revisión concreta. Codex busca las skills del proyecto en `.agents/skills/`. Las reglas de selección están en `AGENTS.md`.
 
-El submodulo apunta a:
+### Inicializar
 
-```text
-https://github.com/draxjs/ai-skills.git
-```
+Para descargar el scaffold con sus skills, usá `git clone --recurse-submodules <repo-url>`.
 
-La carpeta `.agent` no es una copia local de archivos versionados por este repositorio. Es un puntero a un commit especifico del repositorio compartido de skills.
-
-## Clonar el scaffold
-
-Para clonar el proyecto con los skills ya descargados:
+En un clon existente, ejecutá el siguiente comando para cargar la revisión fijada por el proyecto. Esto también aplica al pasar de `.agent/` a `.agents/`. Si quedó una carpeta anterior, revisá sus cambios locales antes de retirarla.
 
 ```bash
-git clone --recurse-submodules <repo-url>
+./skills-init.sh
 ```
 
-Si el proyecto ya fue clonado sin submodulos, inicializar `.agent` con:
+Si el proyecto todavía no tiene configurado el submódulo, el script respalda cualquier carpeta local `.agents/` en `.agents.local-backup-<timestamp>` y agrega el submódulo.
+
+### Actualizar
+
+Para traer la última revisión de `main` y dejar el cambio preparado en Git, ejecutá el script de la raíz del scaffold.
 
 ```bash
-git submodule update --init --recursive
+./skills-update.sh
 ```
 
-## Sincronizar skills
-
-Para configurar el submodulo en un proyecto viejo que todavia tiene `.agent` como carpeta local:
+Para crear también el commit del submódulo, usá `--commit`. El mensaje es opcional.
 
 ```bash
-./init-agent-skills.sh
+./skills-update.sh --commit --message "Update Drax AI skills"
 ```
 
-Ese script revisa si `.agent` ya esta configurado como submodulo. Si no lo esta, mueve la carpeta local existente a un backup `.agent.local-backup-<timestamp>` y agrega `https://github.com/draxjs/ai-skills.git` como submodulo en `.agent`.
-
-Para inicializar o sincronizar `.agent` con la ultima version del repositorio compartido:
+### Comandos manuales
 
 ```bash
-./update-agent-skills.sh
-```
-
-El script:
-
-- inicializa `.agent` si todavia no fue descargado;
-- sincroniza la configuracion del submodulo;
-- actualiza `.agent` desde la rama `main` de `draxjs/ai-skills`;
-- deja staged el nuevo puntero del submodulo cuando hay cambios.
-
-Luego de sincronizar, commitear el puntero actualizado:
-
-```bash
-git commit -m "Update shared AI skills"
-```
-
-Tambien se puede pedir al script que cree el commit:
-
-```bash
-./update-agent-skills.sh --commit
-```
-
-Para usar otro mensaje:
-
-```bash
-./update-agent-skills.sh --commit --message "Update Drax AI skills"
-```
-
-## Comandos utiles
-
-Ver el commit actual del submodulo:
-
-```bash
-git submodule status .agent
-```
-
-Actualizar manualmente sin script:
-
-```bash
-git submodule update --remote .agent
-git add .agent
-git commit -m "Update shared AI skills"
+git submodule status .agents
+git submodule update --init --remote .agents
+git add .agents
+git commit -m "Update shared AI skills" -- .agents
 ```
 
 ## Actualizar dependencias Drax

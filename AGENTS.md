@@ -14,19 +14,27 @@ At the end of a task generate a git commit with the changes. Dont push the chang
 
 ## Local Skills
 
-Project-specific Codex skills are available in `.agent/skills`. When a task matches one of those skills, inspect the corresponding `SKILL.md` before implementing changes.
+- Read each applicable `.agents/skills/{skill}/SKILL.md` before implementation.
+- Combine skills when a task spans multiple layers.
+- Prefer project-specific skills and existing Drax patterns.
+- Run `./skills-init.sh` to initialize the pinned skills and `./skills-update.sh` to stage the latest shared version.
 
-### Highlighted Skills
-Use `.agent/skills/drax-arch-generator` when need to generate a new entity model crud.
-Use `.agent/skills/drax-crud-backend` for backend CRUD operations.
-Use `.agent/skills/drax-crud-frontend` for frontend CRUD operations and customize crud forms.
-Use `.agent/skills/drax-test-endpoints` for testing backend endpoints (CRUD operations).
-Use `.agent/skills/drax-identity-vue` for frontend identity, authentication, and authorization management.
+### Skill Selection Rules
 
+- Use `drax-arch-generator` for new CRUD entities.
+- Use `drax-crud-backend` for backend CRUD changes.
+- Use `drax-crud-frontend` for frontend CRUD changes and `drax-custom-form` for custom forms.
+- Use `drax-crud-test-endpoints` for endpoint tests and `drax-crud-test-services` for Service tests.
+- Use `drax-identity` for authentication and authorization changes, adding `drax-identity-vue` for Vue.
 
 ## Local Workflows
 
-Project-specific workflows are available in `.agent/workflows`. When a task matches one of those workflows, inspect the corresponding `workflow-name.md` before implementing changes.
+Read the applicable files in `.agents/workflows/` before starting.
+
+- `drax-crud-workflow.md` — Implement and test a CRUD entity from a finalized user story.
+- `drax-crud-us-workflow.md` — Start with a Redmine ticket, write the user story and implement the CRUD entity.
+- `redmine-workflow.md` — Draft a user story for review before creating a Redmine ticket.
+- `delivery.md` — Coordinate auditable Software Factory deliveries, reviews and QA evidence.
 
 ## Directory Structure
 
