@@ -29,6 +29,7 @@ Avoid overengineering: add only the fields and logic strictly necessary for the 
 - Use `drax-crud-backend` for backend CRUD changes.
 - Use `drax-crud-frontend` for frontend CRUD changes and `drax-custom-form` for custom forms.
 - Use `drax-crud-test-endpoints` for endpoint tests and `drax-crud-test-services` for Service tests.
+- Use `drax-e2e` to run the full app with isolated ports, temporary MongoDB and synthetic data for browser tests.
 - Use `drax-identity` for authentication and authorization changes, adding `drax-identity-vue` for Vue.
 
 ## Local Workflows
