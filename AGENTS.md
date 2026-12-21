@@ -30,11 +30,16 @@ Project-specific workflows are available in `.agent/workflows`. When a task matc
 
 ### Entity Architecture Rules
 
-- Every entity must include Model, Schema, Interface, Service, Repository, and ServiceFactory.
+- Every entity must include Model, Schema, Interface, Controller, Service, Repository, and ServiceFactory.
+- The Controller checks permissions and delegates most business logic to the Service.
+- Controllers inherit all CRUD methods from Drax's `AbstractFastifyController`.
+- `AbstractFastifyController` handles tenant and user filters, asserts, and setters.
+- Services inherit all CRUD methods and Zod input and output validation from Drax's `AbstractService`.
+- Use the pre- and post-operation hooks in both base classes to customize CRUD behavior.
 - Database operations must be performed exclusively from the entity Repository.
 - Communication between entities must go through their Services.
 - When an entity needs to access another entity, import that entity ServiceFactory to obtain its Service instance.
-- Drax AbstractFastifyController handle tenant and user filters, asserts and setters
+- Place external platform integrations in `back/src/modules/{module}/provider/` and use the `Provider` suffix.
 
 ### Entity backend Zod schemas
 
@@ -85,6 +90,7 @@ Project-specific workflows are available in `.agent/workflows`. When a task matc
 │   │   │       ├── schemas/
 │   │   │       ├── interfaces/
 │   │   │       ├── permissions/
+│   │   │       ├── provider/
 │   │   │       ├── repository/
 │   │   │       └── factory/
 │   │   ├── setup/     # App initialization
