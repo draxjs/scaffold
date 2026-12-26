@@ -14,7 +14,7 @@ Avoid overengineering: add only the fields and logic strictly necessary for the 
 - At the end of each task with changes, propose a Conventional Commit message using `type: description`.
 - When a ticket number is available, use `type (#1234): description` (e.g. `feat (#1234): Add product filters`).
 - Ask the user whether to create the commit and wait for explicit approval.
-- Never push to the remote repository.
+- Never push main or master to the remote repository.
 
 ## Local Skills
 
