@@ -1,10 +1,13 @@
+import {TenantPolicy} from "@drax/identity-share";
+
 const role = {
-  name: "Operator",
+  name: "Operador",
   permissions: [
   ],
   childRoles: [
   ],
-  readonly: true
+  readonly: true,
+  tenantPolicy: TenantPolicy.Required,
 }
 
 export default role
